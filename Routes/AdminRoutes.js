@@ -4,9 +4,8 @@ const upload = require("../Multer/multer");
 const { saveProduct } = require("../Controllers/ProductController");
 
 adminRoute.post('/', upload.single("image"),saveProduct)
-adminRoute.get('/',()=>{
-    console.log('i got request in the admin route get');
-    
+adminRoute.get('/',(req,res)=>{
+    res.set('Allow','POST').status(405).json({ message: "Use POST to add a product" })
 })
 
 module.exports=adminRoute;
